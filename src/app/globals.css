@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --neon-pink: #ff2d95;
+  --neon-cyan: #00f5ff;
+  --neon-purple: #b026ff;
+
+  /* Dynamic neon theme (overridden by applyRandomTheme) */
+  --bg-gradient: radial-gradient(ellipse 120% 80% at 50% 0%, #0c1a2e 0%, #071018 45%, #030712 100%);
+  --cup-color: #5eefff;
+  --cup-color-mid: #22d3ee;
+  --cup-color-dark: #0e7490;
+  --cup-rim: #a5f3fc;
+  --accent-color: #f0abfc;
+  --accent-secondary: #e879f9;
+  --glow-color: rgba(34, 211, 238, 0.55);
+  --glow-shadow: 0 0 12px rgba(34, 211, 238, 0.45), 0 0 28px rgba(232, 121, 249, 0.25);
+  --ambience-a: rgba(34, 211, 238, 0.18);
+  --ambience-b: rgba(232, 121, 249, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  width: 100vw;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-gradient);
+}
+
+/* When installed to home screen — lock immersive layout */
+@media all and (display-mode: standalone), all and (display-mode: fullscreen) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+
+body {
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Hide Liara widget and any related UI chrome */
+[id*="liara" i],
+[id*="Liara"],
+[class*="liara" i],
+[class*="Liara"],
+[data-liara],
+iframe[src*="liara" i] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Hide Netlify feedback widget (N button) and related chrome */
+[id*="netlify" i],
+[id*="Netlify"],
+[class*="netlify" i],
+[class*="Netlify"],
+[class*="ntl-" i],
+[data-netlify],
+[data-nf-],
+iframe[src*="netlify" i],
+iframe[src^="https://app.netlify.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 45, 149, 0.3), 0 0 40px rgba(0, 245, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 45, 149, 0.5), 0 0 60px rgba(0, 245, 255, 0.25);
+  }
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon-border {
+  border: 1px solid color-mix(in srgb, var(--accent-color) 40%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--glow-color) 40%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--accent-color) 8%, transparent);
+}
+
+.game-shell {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: var(--bg-gradient);
+  transition: background 0.45s ease;
+}
+
+.game-ambience-a {
+  background: var(--ambience-a);
+}
+
+.game-ambience-b {
+  background: var(--ambience-b);
+}
+
+.cup-neon {
+  filter: drop-shadow(0 0 10px var(--glow-color));
+}
+
+.cup-number-badge {
+  background: linear-gradient(135deg, var(--accent-color), var(--cup-color-mid));
+  box-shadow: var(--glow-shadow);
+}
+
+.ui-accent {
+  color: var(--accent-color);
+  text-shadow: var(--glow-shadow);
+}
+
+.cat-accent {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent-color) 35%, transparent));
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scaleY(1.02);
+  }
+}
+
+.cat-breathe {
+  animation: breathe 3s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+@keyframes paw-bounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.paw-bounce {
+  animation: paw-bounce 0.35s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* GPU compositing layers for moving game pieces */
+.cup-gpu,
+.cat-gpu {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout style;
+}
+
+.contain-layout {
+  contain: layout;
+}
+
+/* Prefer reduced paint work on mobile */
+@media (prefers-reduced-motion: reduce) {
+  .cat-breathe,
+  .paw-bounce {
+    animation: none;
+  }
+}
